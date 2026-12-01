@@ -2,7 +2,7 @@
 
 These scripts deploy and execute the `NitroContracts3Point2Point0UpgradeAction` contract which allows Orbit chains to upgrade to [3.2.0 release](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v3.2.0). Predeployed instances of the upgrade action exist on the chains listed in the following section.
 
-`NitroContracts3Point2Point0UpgradeAction` will perform the following action:
+`NitroContracts3Point2Point0UpgradeAction` will perform the following actions:
 
 1. Upgrade `RollupAdminLogic` (primary proxy implementation) to v3.2.0
 2. Upgrade `RollupUserLogic` (secondary proxy implementation) to v3.2.0

@@ -1,7 +1,7 @@
 # Nitro contracts 1.2.1 upgrade
 These scripts empower `NitroContracts1Point2Point1UpgradeAction` action contract which performs upgrade to [1.2.1 release](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v1.2.1) of Nitro contracts for existing Orbit chains. Predeployed instances of the upgrade action exists on the chains listed in the following section with vanilla ArbOS20 wasm module root set. If you have a custom nitro machine, you will need to deploy the upgrade action yourself.
 
-NitroContracts1Point2Point1UpgradeAction will perform the following action:
+NitroContracts1Point2Point1UpgradeAction will perform the following actions:
 1. Upgrade SequencerInbox to v1.2.1
 2. Upgrade ChallengeManager to v1.2.1
 3. Upgrade OneStepProof to v1.2.1
@@ -10,7 +10,7 @@ NitroContracts1Point2Point1UpgradeAction will perform the following action:
 Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. After the contract upgrade, you would need to schedule an ArbOS upgrade to ArbOS20 to enable the new features.
 
 ## Requirements
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 - Inbox: v1.1.0 - v1.2.1 inclusive
 - Outbox: v1.1.0 - v1.2.1 inclusive
 - SequencerInbox: v1.1.0 or v1.1.1
@@ -20,7 +20,7 @@ This upgrade only support upgrading from the following [nitro-contract release](
 - RollupUserLogic: v1.1.0 - v1.2.1 inclusive
 - ChallengeManager: v1.1.0 - v1.2.1 inclusive
 
-Please refers to the top [README](../../README.md) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
+Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
 
 ## Deployed instances
 

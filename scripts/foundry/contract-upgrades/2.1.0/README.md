@@ -2,18 +2,18 @@
 
 These scripts empower `NitroContracts2Point1Point0UpgradeAction` action contract which performs upgrade to [2.1.0 release](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v2.1.0) of Nitro contracts for existing Orbit chains. Predeployed instances of the upgrade action exists on the chains listed in the following section with vanilla ArbOS32 wasm module root set. If you have a custom nitro machine, you will need to deploy the upgrade action yourself.
 
-NitroContracts2Point1Point0UpgradeAction will perform the following action:
+NitroContracts2Point1Point0UpgradeAction will perform the following actions:
 
 1. Upgrade ChallengeManager to v2.1.0
 2. Set the wasm module root to the new version
 3. Set the conditional wasm root and one step proof
 4. Upgrade RollupAdminLogic and RollupUserLogic contracts
 
-Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. After the contract upgrade, you would need to schedule an ArbOS upgrade to ArbOS31 to enable the new features.
+Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. After the contract upgrade, you would need to schedule an ArbOS upgrade to ArbOS32 to enable the new features.
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - Inbox: v1.1.0 - v1.3.0 inclusive
 - Outbox: v1.1.0 - v1.3.0 inclusive
@@ -24,7 +24,7 @@ This upgrade only support upgrading from the following [nitro-contract release](
 - RollupUserLogic: v1.1.0 - v1.3.0 inclusive
 - ChallengeManager: v1.2.1 - v1.3.0 inclusive
 
-Please refer to the top [README](../../README.md) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
+Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
 
 Also, expectation is that rollup being upgraded currently uses official ArbOS20 wasm module root. If other module root is used upgrade will revert with `NitroContracts2Point1Point0UpgradeAction: wasm root mismatch` message. In case you're using custom module root and want to perform this upgrade, please deploy another instance of upgrade action and provide yours wasm module root as cond root in the constructor.
 
@@ -79,15 +79,15 @@ forge script --rpc-url $PARENT_CHAIN_RPC VerifyNitroContracts2Point1Point0Upgrad
 ### Q: node error: unable to find validator machine directory for the on-chain WASM module root
 
 ```
-unable to find validator machine directory for the on-chain WASM module root err="stat /home/user/target/machines/0x260f5fa5c3176a856893642e149cf128b5a8de9f828afec8d11184415dd8dc69: no such file or directory"
+unable to find validator machine directory for the on-chain WASM module root err="stat /home/user/target/machines/0x184884e1eb9fefdc158f6c8ac912bb183bf3cf83f0090317e0bc4ac5860baa39: no such file or directory"
 ```
 
-A: upgrade to nitro-node v3.1.0+
+A: upgrade to nitro-node v3.3.1+
 
 ### Q: error generating node action: wasmroot doesn't match rollup
 
 ```
-error acting as staker                   err="error advancing stake from node 0 (hash 0x0000000000000000000000000000000000000000000000000000000000000000): error generating node action: wasmroot doesn't match rollup : 0x260f5fa5c3176a856893642e149cf128b5a8de9f828afec8d11184415dd8dc69, valid: [0x8b104a2e80ac6165dc58b9048de12f301d70b02a0ab51396c22b4b4b802a16a4]"
+error acting as staker                   err="error advancing stake from node 0 (hash 0x0000000000000000000000000000000000000000000000000000000000000000): error generating node action: wasmroot doesn't match rollup : 0x184884e1eb9fefdc158f6c8ac912bb183bf3cf83f0090317e0bc4ac5860baa39, valid: [0x8b104a2e80ac6165dc58b9048de12f301d70b02a0ab51396c22b4b4b802a16a4]"
 ```
 
 A: make sure there is activity on the child chain and a new batch is posted after the upgrade
