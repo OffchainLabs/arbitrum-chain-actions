@@ -31,7 +31,7 @@ Note that contracts without code changes are not upgraded. It is normal to have 
 Most of the parameters used in Nitro before v3.5.4 will stay the same when running a higher version but, depending on the type of node, you'll have to include a few more BoLD-specific parameters:
 
 - For validator nodes: add `--node.bold.enable=true` and `--node.bold.strategy=<MakeNodes | ResolveNodes | Defensive>` to configure the validator to create and/or confirm assertions in the new Rollup contract (find more information in [How to run a validator](https://docs.arbitrum.io/run-a-node/more-types/run-validator-node#step-1-configure-and-run-your-validator))
-- For validator nodes, to enable fast confirmation: add `--node.bold.enable-fast-confirmation`. This requires a fast confirmer to be set on the Rollup contract (see [Enable Fast Confirmation](/scripts/foundry/fast-confirm))
+- To enable fast confirmation, add `--node.bold.enable-fast-confirmation`
 - For all other types of node before v3.6.0: add `--node.bold.enable=true` to enable [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode)
 - For all other types of node after Nitro v3.6.0: [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode) is automatically enabled
 
@@ -105,7 +105,7 @@ execute(...) call to upgrade executor: 0x1cff79cd000000000000000000000000f8199ca
 10. Update your nodes configuration and restart them:
 
   - For validator nodes: add `--node.bold.enable=true` and `--node.bold.strategy=<MakeNodes | ResolveNodes | Defensive>` to configure the validator to create and/or confirm assertions in the new Rollup contract (find more information in [How to run a validator](https://docs.arbitrum.io/run-a-node/more-types/run-validator-node#step-1-configure-and-run-your-validator))
-  - For validator nodes, to enable fast confirmation: add `--node.bold.enable-fast-confirmation`. This requires a fast confirmer to be set on the Rollup contract (see [Enable Fast Confirmation](/scripts/foundry/fast-confirm))
+  - To enable fast confirmation, add `--node.bold.enable-fast-confirmation`
   - For all other types of node before v3.6.0: add `--node.bold.enable=true` to enable [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode)
   - For all other types of node after Nitro v3.6.0: [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode) is automatically enabled
 
