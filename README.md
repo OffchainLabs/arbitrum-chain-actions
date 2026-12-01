@@ -56,7 +56,7 @@ For ArbOS upgrades, a common prerequisite is to deploy new Nitro contracts to th
 
 The [`nitro-contracts 3.2.0` upgrade guide](scripts/foundry/contract-upgrades/3.2.0) will patch the `RollupAdminLogic` and `RollupUserLogic` to support decreasing the base stake on permissioned chains.
 
-This upgrade is only required if the chain is permissioned and needs to reduce the base stake for participating in the challenge protocol. It requires `nitro-contracts v3.1.0` (BoLD). Note that `setBaseStake` is renamed to `increaseBaseStake` in this version, so any tooling calling `setBaseStake` needs to be updated.
+This upgrade is only required if the chain is permissioned and needs to reduce the base stake for participating in the challenge protocol. It requires `nitro-contracts v3.1.0` (BoLD).
 
 ### Nitro contracts 3.1.0 (for [BoLD](https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction))
 
