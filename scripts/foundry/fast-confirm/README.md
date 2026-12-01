@@ -18,7 +18,7 @@ This upgrade only support upgrading from the following [nitro-contract release](
 - RollupAdminLogic: v2.1.0 or higher
 - RollupUserLogic: v2.1.0 or higher
 
-Please refer to the top [README](../../README.md) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
+Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
 
 ## Deployed instances
 
@@ -40,7 +40,7 @@ Please refer to the top [README](../../README.md) `Check Version and Upgrade Pat
 > [!CAUTION]
 > The .env file must be in project root.
 
-`DeployEnableFastConfirmAction.s.s.sol` script deploys `EnableFastConfirmAction` contract. It can be executed in this directory like this:
+`DeployEnableFastConfirmAction.s.sol` script deploys `EnableFastConfirmAction` contract. It can be executed in this directory like this:
 ```bash
 forge script --sender $DEPLOYER --rpc-url $PARENT_CHAIN_RPC --broadcast --slow DeployEnableFastConfirmAction -vvv --verify
 # use --account XXX / --private-key XXX / --interactive / --ledger to set the account to send the transaction from
@@ -53,7 +53,7 @@ This would deploy the EnableFastConfirmAction. Update your .env file with the ad
 # use --account XXX / --private-key XXX / --interactive / --ledger to set the account to send the transaction from
 ```
 
-If you have a multisig as executor, you will can use the following command to create the payload for calling into the PARENT_UPGRADE_EXECUTOR:
+If you have a multisig as executor, you can use the following command to create the payload for calling into the PARENT_UPGRADE_EXECUTOR:
 ```bash
 (export $(cat .env | xargs) && cast calldata "execute(address, bytes)" $UPGRADE_ACTION_ADDRESS $(cast calldata "perform(address, address[], uint256, uint256)" $ROLLUP \[$FAST_CONFIRM_COMMITTEE\] $THRESHOLD $SALT))
 ```

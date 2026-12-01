@@ -9,7 +9,7 @@ NitroContracts2Point1Point0UpgradeAction will perform the following action:
 3. Set the conditional wasm root and one step proof
 4. Upgrade RollupAdminLogic and RollupUserLogic contracts
 
-Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. After the contract upgrade, you would need to schedule an ArbOS upgrade to ArbOS31 to enable the new features.
+Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. After the contract upgrade, you would need to schedule an ArbOS upgrade to ArbOS32 to enable the new features.
 
 ## Requirements
 
@@ -24,7 +24,7 @@ This upgrade only support upgrading from the following [nitro-contract release](
 - RollupUserLogic: v1.1.0 - v1.3.0 inclusive
 - ChallengeManager: v1.2.1 - v1.3.0 inclusive
 
-Please refer to the top [README](../../README.md) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
+Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
 
 Also, expectation is that rollup being upgraded currently uses official ArbOS20 wasm module root. If other module root is used upgrade will revert with `NitroContracts2Point1Point0UpgradeAction: wasm root mismatch` message. In case you're using custom module root and want to perform this upgrade, please deploy another instance of upgrade action and provide yours wasm module root as cond root in the constructor.
 
@@ -79,10 +79,10 @@ forge script --rpc-url $PARENT_CHAIN_RPC VerifyNitroContracts2Point1Point0Upgrad
 ### Q: node error: unable to find validator machine directory for the on-chain WASM module root
 
 ```
-unable to find validator machine directory for the on-chain WASM module root err="stat /home/user/target/machines/0x260f5fa5c3176a856893642e149cf128b5a8de9f828afec8d11184415dd8dc69: no such file or directory"
+unable to find validator machine directory for the on-chain WASM module root err="stat /home/user/target/machines/0x184884e1eb9fefdc158f6c8ac912bb183bf3cf83f0090317e0bc4ac5860baa39: no such file or directory"
 ```
 
-A: upgrade to nitro-node v3.1.0+
+A: upgrade to nitro-node v3.3.1+
 
 ### Q: error generating node action: wasmroot doesn't match rollup
 

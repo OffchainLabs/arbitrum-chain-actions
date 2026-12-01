@@ -9,11 +9,11 @@ BOLDUpgradeAction will perform the following actions:
 3. Migrate v2 rollup into a new v3.1.0 rollup address
 4. Setup the rollup according to the new config and use the latest confirmed assertion on the old rollup as genesis of the new rollup
 
-Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. There are no associated ArbOS upgrade for this version.
+Note that contracts without code changes are not upgraded. It is normal to have some contracts still in the old version after the upgrade as they are equivalent to the new version. There is no associated ArbOS upgrade for this version.
 
 ## Requirements
 
-**Nitro contracts**: This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases); please refer to the top [README](../../README.md) `Check Version and Upgrade Path` on how to determine your current nitro contracts version:
+**Nitro contracts**: This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases); please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version:
 
 - Inbox: v1.1.0 - v2.1.3 inclusive
 - Outbox: any
@@ -26,15 +26,14 @@ Note that contracts without code changes are not upgraded. It is normal to have 
 - RollupUserLogic: v2.0.0 - v2.1.3 inclusive
 - ChallengeManager: v2.0.0 - v2.1.3 inclusive
 
-Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
-
 **Nitro node**: The minimum node version for this upgrade is Nitro v3.5.4, which introduced compatibility with pre-BoLD and BoLD chains to ensure a smooth upgrade. Nodes will automatically detect whether the chain is running pre-BoLD or BoLD Rollup and Challenge contracts and will perform the appropriate calls depending on that check.
 
 Most of the parameters used in Nitro before v3.5.4 will stay the same when running a higher version but, depending on the type of node, you'll have to include a few more BoLD-specific parameters:
 
-- For validator nodes: add `--node.bold.enable=true` and `--node.bold.strategy=<MakeNodes | ResolveNodes | Defensive>` to configure the validator to create and/or confirm assertions in the new Rollup contract (find more information in [How to run a validator](https://docs.arbitrum.io/run-arbitrum-node/more-types/run-validator-node#step-1-configure-and-run-your-validator))
-- For all other types of node before v3.6.0: add `--node.bold.enable=true` to enable [watchtower mode](https://docs.arbitrum.io/run-arbitrum-node/run-full-node#watchtower-mode)
-- For all other types of node after Nitro v3.6.0: [watchtower mode](https://docs.arbitrum.io/run-arbitrum-node/run-full-node#watchtower-mode) is automatically enabled
+- For validator nodes: add `--node.bold.enable=true` and `--node.bold.strategy=<MakeNodes | ResolveNodes | Defensive>` to configure the validator to create and/or confirm assertions in the new Rollup contract (find more information in [How to run a validator](https://docs.arbitrum.io/run-a-node/more-types/run-validator-node#step-1-configure-and-run-your-validator))
+- To enable fast confirmation, add `--node.bold.enable-fast-confirmation`
+- For all other types of node before v3.6.0: add `--node.bold.enable=true` to enable [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode)
+- For all other types of node after Nitro v3.6.0: [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode) is automatically enabled
 
 Additionally, after performing the upgrade, the `--chain.info-json` object also needs to be modified:
 
@@ -84,7 +83,7 @@ Done.
 
 7. Make sure everything is configured correctly. It's recommended to stop all validators at this point to prevent them from confirming new assertions that might block the upgrade in the next step.
 
-8. Run the populate lookup script, this will store the last confirmed assertion on-chain for the next step. Note that this script looks for the `NodeCreated` event of the last confirmed assertion in the last 100,000 blocks. If the `NodeCreated` event was emitted in an older block, it won't be able to find it.
+8. Run the populate lookup script, this will store the last confirmed assertion on-chain for the next step. Note that this script looks for the `NodeCreated` event of the last confirmed assertion in the last 1,000,000 blocks by default (configurable with `NODECREATED_LOG_LOOKUP_BATCH_SIZE` and `NODECREATED_LOG_LOOKUP_BATCH_COUNT`). If the `NodeCreated` event was emitted in an older block, it won't be able to find it.
 
 ```
 $ L1_PRIV_KEY=xxx yarn script:bold-populate-lookup --network {mainnet|arb1|base|arbSepolia}
@@ -105,9 +104,10 @@ execute(...) call to upgrade executor: 0x1cff79cd000000000000000000000000f8199ca
 
 10. Update your nodes configuration and restart them:
 
-  - For validator nodes: add `--node.bold.enable=true` and `--node.bold.strategy=<MakeNodes | ResolveNodes | Defensive>` to configure the validator to create and/or confirm assertions in the new Rollup contract (find more information in [How to run a validator](https://docs.arbitrum.io/run-arbitrum-node/more-types/run-validator-node#step-1-configure-and-run-your-validator))
-  - For all other types of node before v3.6.0: add `--node.bold.enable=true` to enable [watchtower mode](https://docs.arbitrum.io/run-arbitrum-node/run-full-node#watchtower-mode)
-  - For all other types of node after Nitro v3.6.0: [watchtower mode](https://docs.arbitrum.io/run-arbitrum-node/run-full-node#watchtower-mode) is automatically enabled
+  - For validator nodes: add `--node.bold.enable=true` and `--node.bold.strategy=<MakeNodes | ResolveNodes | Defensive>` to configure the validator to create and/or confirm assertions in the new Rollup contract (find more information in [How to run a validator](https://docs.arbitrum.io/run-a-node/more-types/run-validator-node#step-1-configure-and-run-your-validator))
+  - To enable fast confirmation, add `--node.bold.enable-fast-confirmation`
+  - For all other types of node before v3.6.0: add `--node.bold.enable=true` to enable [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode)
+  - For all other types of node after Nitro v3.6.0: [watchtower mode](https://docs.arbitrum.io/run-a-node/run-full-node#watchtower-mode) is automatically enabled
 
 Additionally, after performing the upgrade, the `--chain.info-json` object also needs to be modified:
 
