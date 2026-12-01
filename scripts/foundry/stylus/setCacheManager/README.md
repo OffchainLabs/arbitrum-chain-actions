@@ -12,7 +12,7 @@ This script empowers `AddWasmCacheManagerAction` contract which deploys and enab
 `DeployAddWasmCacheManagerAction.s.sol` script deploys `CacheManager` behind the proxy and action `AddWasmCacheManagerAction` contract. It can be executed in this directory like this:
 
 ```bash
-forge script --sender $DEPLOYER --rpc-url $CHILD_CHAIN_RPC --broadcast --slow ./DeployAddWasmCacheManagerAction.s.sol -vvv --verify --broadcast
+forge script --sender $DEPLOYER --rpc-url $CHILD_CHAIN_RPC --slow ./DeployAddWasmCacheManagerAction.s.sol -vvv --verify --broadcast
 # use --account XXX / --private-key XXX / --interactive / --ledger to set the account to send the transaction from
 ```
 
@@ -25,7 +25,7 @@ This would deploy the action. Update your .env file with the address of the upgr
 # use --account XXX / --private-key XXX / --interactive / --ledger to set the account to send the transaction from
 ```
 
-If you have a multisig as executor, you will can use the following command to create the payload for calling into the CHILD_UPGRADE_EXECUTOR:
+If you have a multisig as executor, you can use the following command to create the payload for calling into the CHILD_UPGRADE_EXECUTOR:
 
 ```bash
 (export $(cat .env | xargs) && cast calldata "execute(address, bytes)" $UPGRADE_ACTION_ADDRESS $(cast calldata "perform()"))

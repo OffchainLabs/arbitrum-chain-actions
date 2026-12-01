@@ -20,14 +20,14 @@ This would deploy the upgrade action. Update your .env file with the address of 
 # use --account XXX / --private-key XXX / --interactive / --ledger to set the account to send the transaction from
 ```
 
-If you have a multisig as executor, you will can use the following command to create the payload for calling into the CHILD_UPGRADE_EXECUTOR:
+If you have a multisig as executor, you can use the following command to create the payload for calling into the CHILD_UPGRADE_EXECUTOR:
 ```bash
 (export $(cat .env | xargs) && cast calldata "execute(address, bytes)" $UPGRADE_ACTION_ADDRESS $(cast calldata "perform()"))
 ```
 
 3. That's it, the ArbOS upgrade has been scheduled. You can make sure it has successfully executed by checking:
 ```
-# Check the scheduled upgrade (only avaliable if you are already on ArbOS20 or higher)
+# Check the scheduled upgrade (only available if you are already on ArbOS20 or higher)
 cast call --rpc-url $CHILD_CHAIN_RPC 0x000000000000000000000000000000000000006b "getScheduledUpgrade()(uint64, uint64)"
 
 # Check the current ArbOS version (subtract the result by 55 to get the actual version)
