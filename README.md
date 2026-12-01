@@ -50,13 +50,13 @@ Run `yarn chain:contracts:version --help` for usage details.
 
 _This section is also referenced in the documentation on ["How to upgrade ArbOS on your Arbitrum chain"](https://docs.arbitrum.io/launch-arbitrum-chain/operate/arbos-upgrade)_ as Step 2 and Step 3.
 
-For ArbOS upgrades, a common pre-requisite is to deploy new Nitro contracts to the parent chain of your Arbitrum chain before scheduling the ArbOS upgrade. These contracts include the rollup logic, fraud proof contracts, and interfaces for interacting with Nitro precompiles. The scripts and instructions in this repository are meant for Arbitrum chain owners to upgrade the aforementioned contracts, set the new WASM module root, and then schedule the ArbOS upgrade.
+For ArbOS upgrades, a common prerequisite is to deploy new Nitro contracts to the parent chain of your Arbitrum chain before scheduling the ArbOS upgrade. These contracts include the rollup logic, fraud proof contracts, and interfaces for interacting with Nitro precompiles. The scripts and instructions in this repository are meant for Arbitrum chain owners to upgrade the aforementioned contracts, set the new WASM module root, and then schedule the ArbOS upgrade.
 
 ### Nitro contracts 3.2.0
 
 The [`nitro-contracts 3.2.0` upgrade guide](scripts/foundry/contract-upgrades/3.2.0) will patch the `RollupAdminLogic` and `RollupUserLogic` to support decreasing the base stake on permissioned chains.
 
-This upgrade is only required if the chain is permissioned and needs to reduce the base stake for participating in the challenge protocol.
+This upgrade is only required if the chain is permissioned and needs to reduce the base stake for participating in the challenge protocol. It requires `nitro-contracts v3.1.0` (BoLD). Note that `setBaseStake` is renamed to `increaseBaseStake` in this version, so any tooling calling `setBaseStake` needs to be updated.
 
 ### Nitro contracts 3.1.0 (for [BoLD](https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction))
 

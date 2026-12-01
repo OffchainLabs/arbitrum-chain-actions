@@ -11,7 +11,7 @@ These scripts deploy and execute the `NitroContracts2Point1Point2UpgradeAction` 
 
 Upgrading to `v2.1.2` is REQUIRED before upgrading to `v3.1.0` or `v2.1.3`. Upgrading to `v2.1.0` is REQUIRED before upgrading to `v2.1.2`.
 
-`NitroContracts2Point1Point2UpgradeAction` will perform the following action:
+`NitroContracts2Point1Point2UpgradeAction` will perform the following actions:
 
 1. Upgrade the `ERC20Bridge` contract to `v2.1.2`
 1. Force `nativeTokenDecimals` to 18
