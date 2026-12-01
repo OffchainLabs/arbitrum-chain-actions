@@ -1,6 +1,6 @@
 # Nitro contracts 3.1.0 upgrade
 
-To upgrade to Nitro contracts 3.1.0 (BoLD), you will need to use the [BOLDUpgradeAction](https://github.com/OffchainLabs/nitro-contracts/blob/main/src/rollup/BOLDUpgradeAction.sol) from the [nitro-contract](https://github.com/OffchainLabs/nitro-contracts) repo. 
+To upgrade to Nitro contracts 3.1.0 (BoLD), you will need to use the [BOLDUpgradeAction](https://github.com/OffchainLabs/nitro-contracts/blob/main/src/rollup/BOLDUpgradeAction.sol) from the [nitro-contracts](https://github.com/OffchainLabs/nitro-contracts) repo. 
 
 BOLDUpgradeAction will perform the following actions:
 
@@ -13,7 +13,7 @@ Note that contracts without code changes are not upgraded. It is normal to have 
 
 ## Requirements
 
-**Nitro contracts**: This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases); please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version:
+**Nitro contracts**: This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases); please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version:
 
 - Inbox: v1.1.0 - v2.1.3 inclusive
 - Outbox: any
@@ -42,7 +42,7 @@ Additionally, after performing the upgrade, the `--chain.info-json` object also 
 
 ## How to use it
 
-1. Clone nitro-contract repo
+1. Clone nitro-contracts repo
 
 ```
 $ git clone https://github.com/OffchainLabs/nitro-contracts.git

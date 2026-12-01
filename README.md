@@ -50,13 +50,13 @@ Run `yarn chain:contracts:version --help` for usage details.
 
 _This section is also referenced in the documentation on ["How to upgrade ArbOS on your Arbitrum chain"](https://docs.arbitrum.io/launch-arbitrum-chain/operate/arbos-upgrade)_ as Step 2 and Step 3.
 
-For ArbOS upgrades, a common pre-requisite is to deploy new Nitro contracts to the parent chain of your Arbitrum chain before scheduling the ArbOS upgrade. These contracts include the rollup logic, fraud proof contracts, and interfaces for interacting with Nitro precompiles. The scripts and instructions in this repository are meant for Arbitrum chain owners to upgrade the aforementioned contracts, set the new WASM module root, and then schedule the ArbOS upgrade.
+For ArbOS upgrades, a common prerequisite is to deploy new Nitro contracts to the parent chain of your Arbitrum chain before scheduling the ArbOS upgrade. These contracts include the rollup logic, fraud proof contracts, and interfaces for interacting with Nitro precompiles. The scripts and instructions in this repository are meant for Arbitrum chain owners to upgrade the aforementioned contracts, set the new WASM module root, and then schedule the ArbOS upgrade.
 
 ### Nitro contracts 3.2.0
 
 The [`nitro-contracts 3.2.0` upgrade guide](scripts/foundry/contract-upgrades/3.2.0) will patch the `RollupAdminLogic` and `RollupUserLogic` to support decreasing the base stake on permissioned chains.
 
-This upgrade is only required if the chain is permissioned and needs to reduce the base stake for participating in the challenge protocol.
+This upgrade is only required if the chain is permissioned and needs to reduce the base stake for participating in the challenge protocol. It requires `nitro-contracts v3.1.0` (BoLD).
 
 ### Nitro contracts 3.1.0 (for [BoLD](https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction))
 
@@ -86,7 +86,7 @@ Note: nitro contracts upgrade brings support for AnyTrust fast confirmations and
 
 ### Nitro contracts 1.2.1 (for [ArbOS 20 Atlas](https://docs.arbitrum.io/run-a-node/arbos-releases/arbos20))
 
-The [`nitro-contracts 1.2.1` upgrade action](scripts/foundry/contract-upgrades/1.2.1) will deploy `nitro-contracts v1.2.1` contracts to your Arbitrum chain's parent chain. Note that this action will only work for chains with `nitro-contracts v1.1.0` or `nitro-contracts v.1.1.1`. ArbOS 20 Atlas, shipped via [Nitro v2.3.0](https://github.com/OffchainLabs/nitro/releases/tag/v2.3.0), requires [**`nitro-contracts v1.2.1`**](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v1.2.1) or higher.
+The [`nitro-contracts 1.2.1` upgrade action](scripts/foundry/contract-upgrades/1.2.1) will deploy `nitro-contracts v1.2.1` contracts to your Arbitrum chain's parent chain. Note that this action will only work for chains with `nitro-contracts v1.1.0` or `nitro-contracts v.1.1.1`. ArbOS 20 Atlas, shipped via [Nitro v2.3.1](https://github.com/OffchainLabs/nitro/releases/tag/v2.3.1), requires [**`nitro-contracts v1.2.1`**](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v1.2.1) or higher.
 
 ## Scheduling the ArbOS upgrade
 
