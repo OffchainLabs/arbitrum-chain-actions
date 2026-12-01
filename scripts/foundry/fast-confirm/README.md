@@ -13,7 +13,7 @@ The fast confirmation committee should align with the DAS committee to maintain 
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - RollupAdminLogic: v2.1.0 or higher
 - RollupUserLogic: v2.1.0 or higher

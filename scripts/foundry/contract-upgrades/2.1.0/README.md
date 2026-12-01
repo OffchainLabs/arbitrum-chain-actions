@@ -13,7 +13,7 @@ Note that contracts without code changes are not upgraded. It is normal to have 
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - Inbox: v1.1.0 - v1.3.0 inclusive
 - Outbox: v1.1.0 - v1.3.0 inclusive
@@ -87,7 +87,7 @@ A: upgrade to nitro-node v3.3.1+
 ### Q: error generating node action: wasmroot doesn't match rollup
 
 ```
-error acting as staker                   err="error advancing stake from node 0 (hash 0x0000000000000000000000000000000000000000000000000000000000000000): error generating node action: wasmroot doesn't match rollup : 0x260f5fa5c3176a856893642e149cf128b5a8de9f828afec8d11184415dd8dc69, valid: [0x8b104a2e80ac6165dc58b9048de12f301d70b02a0ab51396c22b4b4b802a16a4]"
+error acting as staker                   err="error advancing stake from node 0 (hash 0x0000000000000000000000000000000000000000000000000000000000000000): error generating node action: wasmroot doesn't match rollup : 0x184884e1eb9fefdc158f6c8ac912bb183bf3cf83f0090317e0bc4ac5860baa39, valid: [0x8b104a2e80ac6165dc58b9048de12f301d70b02a0ab51396c22b4b4b802a16a4]"
 ```
 
 A: make sure there is activity on the child chain and a new batch is posted after the upgrade

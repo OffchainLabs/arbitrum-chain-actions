@@ -18,7 +18,7 @@ You may need to perform the `v2.1.2` upgrade first if your chain uses a custom g
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - Inbox: v1.1.0 - v2.1.0 inclusive
 - Outbox: v1.1.0 - v2.1.0 inclusive

@@ -20,7 +20,7 @@ It is assumed that the native token has 18 decimals, since this was a requiremen
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - Inbox: v1.1.0 - v1.3.0 inclusive
 - Outbox: v1.1.0 - v1.3.0 inclusive
