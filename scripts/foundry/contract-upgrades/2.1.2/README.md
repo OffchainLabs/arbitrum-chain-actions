@@ -9,9 +9,9 @@
 
 These scripts deploy and execute the `NitroContracts2Point1Point2UpgradeAction` contract which allows Orbit chains to upgrade to [2.1.2 release](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v2.1.2). Predeployed instances of the upgrade action exist on the chains listed in the following section.
 
-Upgrading to `v2.1.2` is REQUIRED before upgrading to `v3.0.0`. Upgrading to `v2.1.0` is REQUIRED before upgrading to `v2.1.2`.
+Upgrading to `v2.1.2` is REQUIRED before upgrading to `v3.1.0` or `v2.1.3`. Upgrading to `v2.1.0` is REQUIRED before upgrading to `v2.1.2`.
 
-`NitroContracts2Point1Point2UpgradeAction` will perform the following action:
+`NitroContracts2Point1Point2UpgradeAction` will perform the following actions:
 
 1. Upgrade the `ERC20Bridge` contract to `v2.1.2`
 1. Force `nativeTokenDecimals` to 18
@@ -20,7 +20,7 @@ It is assumed that the native token has 18 decimals, since this was a requiremen
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - Inbox: v1.1.0 - v1.3.0 inclusive
 - Outbox: v1.1.0 - v1.3.0 inclusive

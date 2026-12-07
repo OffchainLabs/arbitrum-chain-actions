@@ -7,18 +7,18 @@
 
 These scripts deploy and execute the `NitroContracts2Point1Point3UpgradeAction` contract which allows Orbit chains to upgrade to [2.1.3 release](https://github.com/OffchainLabs/nitro-contracts/releases/tag/v2.1.3). Predeployed instances of the upgrade action exist on the chains listed in the following section.
 
-Upgrading to `v2.1.3` not required nor recommended if the chain aims to upgrade to v3.1.0 before the parent chain gets EIP7702.
+Upgrading to `v2.1.3` is neither required nor recommended if the chain aims to upgrade to v3.1.0 before the parent chain gets EIP7702.
 
 You may need to perform the `v2.1.2` upgrade first if your chain uses a custom gas token and was originally deployed before `v2.0.0`. Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Check Version and Upgrade Path` on how to determine your current nitro contracts version.
 
-`NitroContracts2Point1Point3UpgradeAction` will perform the following action:
+`NitroContracts2Point1Point3UpgradeAction` will perform the following actions:
 
 1. Upgrade the `Inbox` or `ERC20Inbox` contract to `v2.1.3`
 1. Upgrade the `SequencerInbox` contract to `v2.1.3`
 
 ## Requirements
 
-This upgrade only support upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
+This upgrade only supports upgrading from the following [nitro-contract release](https://github.com/OffchainLabs/nitro-contracts/releases):
 
 - Inbox: v1.1.0 - v2.1.0 inclusive
 - Outbox: v1.1.0 - v2.1.0 inclusive
@@ -42,9 +42,9 @@ Please refer to the top [README](/README.md#check-version-and-upgrade-path) `Che
 
 ### Testnets
 - L1 Sepolia: 0x82129aB330619388f46d3Cad387aEecb3843A16f
-- L1 Holesky: 0x29D1bA37B3A7CC49990e1F613fdF9B33f9Cb3cEE.
-- L2 ArbSepolia: 0x0E0Ee28333798F9aF0E76653beabC72F7477C287.
-- L2 BaseSepolia: 0x5F6e79237387b01208FDf3a93efd455a2CADBa32.
+- L1 Holesky: 0x29D1bA37B3A7CC49990e1F613fdF9B33f9Cb3cEE
+- L2 ArbSepolia: 0x0E0Ee28333798F9aF0E76653beabC72F7477C287
+- L2 BaseSepolia: 0x5F6e79237387b01208FDf3a93efd455a2CADBa32
 
 ## How to use it
 
